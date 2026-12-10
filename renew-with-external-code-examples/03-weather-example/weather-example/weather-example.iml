@@ -3,32 +3,23 @@
   <component name="NewModuleRootManager" inherit-compiler-output="true">
     <exclude-output />
     <content url="file://$MODULE_DIR$">
-      <sourceFolder url="file://$MODULE_DIR$/libs" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/src" isTestSource="false" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="module-library">
-      <library>
+      <library name="renew5.0">
         <CLASSES>
-          <root url="file://$MODULE_DIR$/libs/libs" />
+          <root url="jar://$MODULE_DIR$/../../../renew5.0/de.renew.loader.jar!/" />
+          <root url="file://$MODULE_DIR$/../../../renew5.0/libs" />
+          <root url="file://$MODULE_DIR$/../../../renew5.0/plugins" />
         </CLASSES>
         <JAVADOC />
         <SOURCES />
-        <jarDirectory url="file://$MODULE_DIR$/libs/libs" recursive="false" />
+        <jarDirectory url="file://$MODULE_DIR$/../../../renew5.0/libs" recursive="true" />
+        <jarDirectory url="file://$MODULE_DIR$/../../../renew5.0/plugins" recursive="true" />
       </library>
     </orderEntry>
-    <orderEntry type="module-library">
-      <library>
-        <CLASSES>
-          <root url="file://$MODULE_DIR$/libs/plugins" />
-        </CLASSES>
-        <JAVADOC />
-        <SOURCES />
-        <jarDirectory url="file://$MODULE_DIR$/libs/plugins" recursive="false" />
-      </library>
-    </orderEntry>
-    <orderEntry type="library" name="de.renew.loader" level="project" />
     <orderEntry type="library" name="org.json" level="project" />
   </component>
 </module>

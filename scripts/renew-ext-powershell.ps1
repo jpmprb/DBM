@@ -1,11 +1,11 @@
-<#
+﻿<#
 .SYNOPSIS
 SCRIPT DE EXECUÇÃO DO RENEW COM CÓDIGO EXTERNO (Versão Windows PowerShell - 4.1)
 ==============================================================================
 COMO USAR:
 1. Abre o PowerShell.
 2. Navega até à pasta do teu projeto (ex: cd C:\Caminho\Para\02-weather-simple).
-3. Executa a script chamando o caminho onde ela está: ..\..\scripts\renew-ext.ps1
+3. Executa a script chamando o caminho onde ela está: ..\..\scripts\renew-ext-powershell.ps1
 
 O QUE ESTA SCRIPT FAZ:
 - Deteta onde o Renew está instalado e a diretoria atual do terminal.
@@ -17,7 +17,7 @@ O QUE ESTA SCRIPT FAZ:
 #>
 
 Write-Host "========================================================" -ForegroundColor Cyan
-Write-Host " INICIANDO O RENEW 4.2 COM SUPORTE A PROJETOS EXTERNOS  " -ForegroundColor Cyan
+Write-Host " INICIANDO O RENEW 5.0 COM SUPORTE A PROJETOS EXTERNOS  " -ForegroundColor Cyan
 Write-Host "========================================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -33,8 +33,8 @@ if ([string]::IsNullOrEmpty($ScriptDir) -or -not (Test-Path $ScriptDir)) {
     exit 1
 }
 
-# Assumimos que a pasta renew4.2 está ao lado da pasta scripts (..)
-$HomeRenewRel = Join-Path $ScriptDir "..\renew4.2"
+# Assumimos que a pasta renew5.0 está ao lado da pasta scripts (..)
+$HomeRenewRel = Join-Path $ScriptDir "..\renew5.0"
 $HomeRenew = [System.IO.Path]::GetFullPath($HomeRenewRel)
 
 if (-not (Test-Path $HomeRenew)) {
@@ -129,13 +129,30 @@ if ($env:JAVA_HOME) {
     }
 }
 
+if (-not (Get-Command $JavaCmd -ErrorAction SilentlyContinue)) {
+    Write-Host "  [ERRO] O comando 'java' não foi reconhecido. Verifica se o Java está instalado e na variável PATH." -ForegroundColor Red
+    exit 1
+}
+
+# O 'java -version' escreve sempre no canal de erro. No Windows PowerShell 5.1,
+# com $ErrorActionPreference = "Stop" (herdado do all-powershell.ps1), as linhas
+# redirecionadas com 2>&1 seriam tratadas como erros e interromperiam o script.
+$PreviousErrorAction = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
 try {
     # Tenta capturar a versão para garantir que o Java funciona
-    $JavaVersionOutput = & $JavaCmd -version 2>&1
+    $JavaVersionOutput = (& $JavaCmd -version 2>&1) | Out-String
     Write-Host "  -> Executável do Java localizado. OK."
+    if ($JavaVersionOutput -match 'version "(1[7-9]|[2-9][0-9])') {
+        Write-Host "  -> Java 17 ou superior detetado. OK."
+    } else {
+        Write-Host "  [AVISO] Poderás não estar a usar o Java 17+. O Renew 5.0 precisa de Java 17 ou superior." -ForegroundColor Yellow
+    }
 } catch {
     Write-Host "  [ERRO] O comando 'java' não foi reconhecido. Verifica se o Java está instalado e na variável PATH." -ForegroundColor Red
     exit 1
+} finally {
+    $ErrorActionPreference = $PreviousErrorAction
 }
 Write-Host ""
 

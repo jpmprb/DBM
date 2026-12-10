@@ -16,7 +16,7 @@
 # ==============================================================================
 
 echo "========================================================"
-echo " INICIANDO O RENEW 4.2 COM SUPORTE A PROJETOS EXTERNOS  "
+echo " INICIANDO O RENEW 5.0 COM SUPORTE A PROJETOS EXTERNOS  "
 echo "========================================================"
 echo ""
 
@@ -31,7 +31,7 @@ if [ $? -ne 0 ] || [ -z "$SCRIPT_DIR" ] || [ ! -d "$SCRIPT_DIR" ]; then
   exit 1
 fi
 
-_HOMERENEW_REL_PATH="../renew4.2"
+_HOMERENEW_REL_PATH="../renew5.0"
 _CANDIDATE_HOMERENEW_ABS_PATH="${SCRIPT_DIR}/${_HOMERENEW_REL_PATH}"
 
 HOMERENEW="$(cd "$_CANDIDATE_HOMERENEW_ABS_PATH" && pwd 2>/dev/null)"
@@ -142,10 +142,10 @@ if [ -n "$JAVA_HOME" ] && [ -x "$JAVA_HOME/bin/java" ]; then
   JAVACMD="$JAVA_HOME/bin/java"
 fi
 
-if "$JAVACMD" -version 2>&1 | grep -qE "version \"(1[1-9]|[2-9][0-9])"; then
-    echo "  -> Java 11 ou superior detetado. OK."
+if "$JAVACMD" -version 2>&1 | grep -qE "version \"(1[7-9]|[2-9][0-9])"; then
+    echo "  -> Java 17 ou superior detetado. OK."
 else
-    echo "  [AVISO] Poderás não estar a usar o Java 11+. O Renew precisa de Java recente." >&2
+    echo "  [AVISO] Poderás não estar a usar o Java 17+. O Renew 5.0 precisa de Java 17 ou superior." >&2
 fi
 echo ""
 
