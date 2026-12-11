@@ -145,7 +145,7 @@
             CH.ifa.draw.figures.ArrowTip 0.4 8.0 8.0 1  "CH.ifa.draw.figures.ArrowTip" 
             CH.ifa.draw.standard.ChopBoxConnector REF 7  
             CH.ifa.draw.figures.ChopEllipseConnector 
-                de.renew.gui.PlaceFigure "attributes" "attributes" 3 "FigureWithID" "Int" 242 "FrameColor" "Color" 0 0 0 255 "FillColor" "Color" 35 142 104 255 1012 193 37 40 NULL    REF 146 
+                de.renew.gui.PlaceFigure "attributes" "attributes" 3 "FigureWithID" "Int" 242 "FrameColor" "Color" 0 0 0 255 "FillColor" "Color" 35 142 104 255 948 193 165 40 NULL    REF 146 
         de.renew.gui.CPNTextFigure "attributes" "attributes" 4 "FrameColor" "Color" 255 199 158 255 "FigureWithID" "Int" 244 "TextAlignment" "Int" 1 "FillColor" "Color" 255 199 158 255 1000 175 "total paid" "SansSerif" 1 12 0 REF 146 
             CH.ifa.draw.standard.OffsetLocator 0 -31 
                 CH.ifa.draw.standard.RelativeLocator 0.5 0.5   2  
@@ -192,7 +192,7 @@
         de.renew.gui.CPNTextFigure "attributes" "attributes" 4 "FrameColor" "Color" 255 199 158 255 "FigureWithID" "Int" 52 "TextAlignment" "Int" 1 "FillColor" "Color" 255 199 158 255 94 88 "ready to send" "SansSerif" 1 12 0 REF 48 
             CH.ifa.draw.standard.OffsetLocator 0 -89 
                 CH.ifa.draw.standard.RelativeLocator 0.5 0.5   2  
-        de.renew.gui.CPNTextFigure "attributes" "attributes" 4 "TextAlignment" "Int" 1 "FigureWithID" "Int" 248 "FrameColor" "Color" 255 199 158 255 "FillColor" "Color" 255 199 158 255 46 112 "['A', \n\"The Daily Loaf Co.\", \n\"Fresh Bread\", 3.4];\n ['B', \n\"Sweet Serenity Confections\", \n\"Homemade Cakes\", 2.5];\n['C', \n\"Urban Hearth Sandwiches\", \n\"Sandwiches\", 4.9]" "SansSerif" 0 12 0 REF 48 
+        de.renew.gui.CPNTextFigure "attributes" "attributes" 4 "TextAlignment" "Int" 1 "FigureWithID" "Int" 248 "FrameColor" "Color" 255 199 158 255 "FillColor" "Color" 255 199 158 255 46 112 "['A', \n\"The Daily Loaf Co.\", \n\"Fresh Bread\", 4];\n ['B', \n\"Sweet Serenity Confections\", \n\"Homemade Cakes\", 3];\n['C', \n\"Urban Hearth Sandwiches\", \n\"Sandwiches\", 5]" "SansSerif" 0 12 0 REF 48 
             CH.ifa.draw.standard.OffsetLocator -6 -5 
                 CH.ifa.draw.standard.RelativeLocator 0.5 0.5   1  
         de.renew.gui.CPNTextFigure "attributes" "attributes" 4 "FrameColor" "Color" 255 199 158 255 "FigureWithID" "Int" 64 "TextAlignment" "Int" 1 "FillColor" "Color" 255 199 158 255 86 514 "ready to produce" "SansSerif" 1 12 0 REF 38 

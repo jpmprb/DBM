@@ -30,13 +30,13 @@ public class WeatherNetClass
 WeatherNetClass
 bg=orange
 --
-class WeatherNetClass for net weathernet {
+class WeatherNetClass for net weatherNet {
   void receiveData(String data) {
     this:receiveData(data);
   }
 }</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>450</x><y>190</y><w>170</w><h>40</h></coordinates><panel_attributes>lt=.&gt;
 &lt;&lt;compiles to&gt;&gt;</panel_attributes><additional_attributes>10;20;150;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>630</x><y>520</y><w>270</w><h>90</h></coordinates><panel_attributes>&lt;&lt;net&gt;&gt;
-weathernet
+weatherNet
 bg=green
 fg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>780</x><y>440</y><w>80</w><h>100</h></coordinates><panel_attributes>lt=&lt;.
 &lt;&lt;creates&gt;&gt;</panel_attributes><additional_attributes>10;80;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>450</x><y>290</y><w>170</w><h>40</h></coordinates><panel_attributes>lt=&lt;.

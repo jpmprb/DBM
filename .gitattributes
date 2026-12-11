@@ -1,0 +1,4 @@
+# Os ficheiros .bat precisam de fim de linha CRLF no Windows.
+*.bat text eol=crlf
+# Os scripts para macOS e Linux precisam de fim de linha LF.
+*.command text eol=lf

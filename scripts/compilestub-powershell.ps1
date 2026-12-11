@@ -1,5 +1,5 @@
-# ==============================================================================
-# SCRIPT DE GERAÇÃO DE STUBS PARA RENEW (Versão Windows - compilestub.ps1)
+﻿# ==============================================================================
+# SCRIPT DE GERAÇÃO DE STUBS PARA RENEW (Versão Windows - compilestub-powershell.ps1)
 # ==============================================================================
 # O QUE ESTA SCRIPT FAZ:
 # - Encontra a instalação do Renew de forma relativa.
@@ -18,7 +18,7 @@ $ScriptDir = $PSScriptRoot
 $WorkDir = $PWD.Path
 
 # Caminho relativo para a pasta do Renew
-$HomeRenewRelPath = "..\renew4.2"
+$HomeRenewRelPath = "..\renew5.0"
 $HomeRenewPath = Join-Path -Path $ScriptDir -ChildPath $HomeRenewRelPath
 
 # Tenta resolver o caminho absoluto para ficar mais limpo
@@ -30,7 +30,7 @@ if (Test-Path $HomeRenewPath) {
 # Verifica se a pasta do Renew existe
 if ([string]::IsNullOrEmpty($HomeRenew) -or -not (Test-Path -Path $HomeRenew -PathType Container)) {
     Write-Host "[ERRO] Diretoria do Renew não encontrada em: $HomeRenewPath" -ForegroundColor Red
-    Write-Host "Verifica se a pasta renew4.2 existe na localização correta." -ForegroundColor Red
+    Write-Host "Verifica se a pasta renew5.0 existe na localização correta." -ForegroundColor Red
     exit 1
 }
 
@@ -63,7 +63,7 @@ if ($args.Count -eq 0) {
     if ($FoundStubs.Count -eq 0 -or $FoundStubs -eq $null) {
         Write-Host "[AVISO] Não foi encontrado nenhum ficheiro .stub em: $WorkDir" -ForegroundColor Yellow
         Write-Host "[INFO] Podes também passar os ficheiros como argumento:" -ForegroundColor Cyan
-        Write-Host "       Exemplo: ..\..\scripts\compilestub.ps1 ficheiro.stub" -ForegroundColor Cyan
+        Write-Host "       Exemplo: ..\..\scripts\compilestub-powershell.ps1 ficheiro.stub" -ForegroundColor Cyan
         exit 0
     }
     

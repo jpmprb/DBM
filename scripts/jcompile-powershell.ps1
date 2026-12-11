@@ -1,5 +1,5 @@
-# ==============================================================================
-# SCRIPT DE COMPILAÇÃO JAVA PARA RENEW (Versão Windows com JARs Locais - jcompile.ps1)
+﻿# ==============================================================================
+# SCRIPT DE COMPILAÇÃO JAVA PARA RENEW (Versão Windows com JARs Locais - jcompile-powershell.ps1)
 # ==============================================================================
 # O QUE ESTA SCRIPT FAZ:
 # - Encontra a instalação do Renew e adiciona as suas bibliotecas ao Classpath.
@@ -22,7 +22,7 @@ $WorkDir = $PWD.Path
 Write-Host " -> A verificar instalação do Renew..."
 
 # Caminho relativo para a pasta do Renew
-$HomeRenewRelPath = "..\renew4.2"
+$HomeRenewRelPath = "..\renew5.0"
 $HomeRenewPath = Join-Path -Path $ScriptDir -ChildPath $HomeRenewRelPath
 
 # Tenta resolver o caminho absoluto
@@ -98,7 +98,7 @@ if ($args.Count -eq 0) {
     $JavaFiles = @($FoundJavaFiles)
     Write-Host " -> Encontrado(s) $($JavaFiles.Count) ficheiro(s) .java para compilar."
 } else {
-    # Se o utilizador passou argumentos (ex: ..\..\scripts\jcompile.ps1 Ficheiro.java)
+    # Se o utilizador passou argumentos (ex: ..\..\scripts\jcompile-powershell.ps1 Ficheiro.java)
     Write-Host " -> A utilizar o(s) ficheiro(s) especificado(s) pelo utilizador:"
     Write-Host "    $($args -join ' ')"
     $JavaFiles = $args
@@ -108,7 +108,11 @@ if ($args.Count -eq 0) {
 Write-Host " -> A iniciar compilação..."
 
 # Prepara os argumentos com o classpath e os ficheiros
-$JavacArgs = @("-classpath", $CP) + $JavaFiles
+# -d . coloca as classes compiladas na pasta atual, respeitando os pacotes
+# (ex.: pt\ipbeja\weather\WeatherDataReader.class), onde o Renew as procura.
+# -encoding UTF-8: os ficheiros .java estão em UTF-8; sem esta opção, o JDK 17
+# lê-os com a codificação do sistema.
+$JavacArgs = @("-encoding", "UTF-8", "-d", ".", "-classpath", $CP) + $JavaFiles
 
 # Executa o compilador
 & $JavacCmd $JavacArgs

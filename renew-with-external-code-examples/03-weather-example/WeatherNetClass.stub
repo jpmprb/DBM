@@ -1,5 +1,7 @@
+package pt.ipbeja.weather;
+
 class WeatherNetClass for net weathernet {
-  void receiveData(String data) {
+  void receiveData(java.util.Map data) {
     this:receiveData(data);
   }
   

@@ -19,13 +19,13 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 WORK_DIR="$(pwd)" # Pasta de onde a script foi chamada pelo utilizador
 
 # Atualizado para bater certo com a estrutura lado-a-lado
-_HOMERENEW_REL_PATH="../renew4.2"
+_HOMERENEW_REL_PATH="../renew5.0"
 HOMERENEW="$(cd "${SCRIPT_DIR}/${_HOMERENEW_REL_PATH}" && pwd 2>/dev/null)"
 
 # Verifica se a pasta do Renew existe
 if [ -z "$HOMERENEW" ] || [ ! -d "$HOMERENEW" ]; then
     echo "[ERRO] Diretório do Renew não encontrado em: ${SCRIPT_DIR}/${_HOMERENEW_REL_PATH}"
-    echo "Verifica se a pasta renew4.2 existe na localização correta."
+    echo "Verifica se a pasta renew5.0 existe na localização correta."
     exit 1
 fi
 

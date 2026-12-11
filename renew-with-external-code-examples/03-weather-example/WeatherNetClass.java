@@ -1,11 +1,12 @@
 // This file was automatically generated. Do not modify.
+package pt.ipbeja.weather;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.Set;
 import java.util.Collection;
 
-import de.renew.engine.simulator.SimulationThreadPool;
+import de.renew.engine.thread.SimulationThreadPool;
 import de.renew.net.NetInstance;
 import de.renew.net.Place;
 import de.renew.net.PlaceInstance;
@@ -19,7 +20,7 @@ public class WeatherNetClass
                                                         .getLogger(WeatherNetClass.class);
   private final NetInstance _instance = this;
 
-  public void receiveData(final String ppdata)
+  public void receiveData(final java.util.Map ppdata)
   {
       final Object vvdata=ppdata;
       SimulationThreadPool.getCurrent().executeAndWait(new Runnable() {
@@ -46,11 +47,11 @@ public class WeatherNetClass
                                  .submitAndWait(new Callable<Object>() {
       public Object call() throws RuntimeException {
         try {
-          de.renew.net.Net net = de.renew.net.Net.forName("weathernet");
+          de.renew.net.Net net = new de.renew.net.NetLookup().findForName("weathernet");
           net.setEarlyTokens(true);
           initNet(net, true);
-          createConfirmation(de.renew.application.SimulatorPlugin.getCurrent().getCurrentEnvironment().getSimulator().currentStepIdentifier());
-        } catch (de.renew.net.NetNotFoundException e) {
+          createConfirmation(de.renew.simulator.api.SimulationManager.getCurrentSimulator().currentStepIdentifier());
+        } catch (de.renew.simulatorontology.loading.NetNotFoundException e) {
           throw new RuntimeException(e.toString(), e);
         } catch (de.renew.unify.Impossible e) {
           throw new RuntimeException(e.toString(), e);
